@@ -1,0 +1,683 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================== */
+/* CSS CHO PRODUCT GRID (THÊM VÀO App.css) */
+/* ================================== */
+
+/* Container của Grid */
+.product-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding-top: 20px;
+}
+
+/* Card cho 1 sản phẩm */
+.product-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card-image-link {
+  display: block;
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: #f9f9f9;
+}
+
+.product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.product-card-image-link:hover .product-card-image {
+  transform: scale(1.05);
+}
+
+.product-stock-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  z-index: 2;
+  background-color: #dc3545;
+}
+
+.product-card-content {
+  padding: 16px;
+  flex-grow: 1; /* Quan trọng: đẩy actions xuống dưới */
+}
+
+.product-card-category {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.product-card-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  /* Giới hạn 2 dòng */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 2.5em; /* (1.1rem * 1.2 line-height * 2 lines) - điều chỉnh nếu cần */
+  line-height: 1.25em;
+}
+.product-card-name a {
+  text-decoration: none;
+  color: #333;
+}
+.product-card-name a:hover {
+  color: #007bff;
+}
+
+.product-card-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #d9534f;
+  margin: 0;
+}
+
+.product-card-actions {
+  padding: 16px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  flex-grow: 1;
+}
+.action-btn.add-to-cart {
+  background-color: #28a745;
+  color: white;
+}
+.action-btn.add-to-cart:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.action-btn.edit { background-color: #ffc107; color: #333; }
+.action-btn.delete { background-color: #dc3545; color: white; }
+.action-btn.view-details { background-color: #f8f9fa; color: #333; border: 1px solid #ddd; }
+
+/* ================================== */
+/* CSS CHO HEADER MỚI (THÊM VÀO App.css) */
+/* ================================== */
+
+/* --- 1. Sticky Container --- */
+.sticky-header-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #eee;
+}
+
+/* --- 2. Top Bar (Logo, Search, Icons) --- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 2.1. Logo */
+.logo-link {
+  font-size: 24px;
+  font-weight: 700;
+  color: #007bff;
+  text-decoration: none;
+  white-space: nowrap; /* Chống vỡ chữ */
+}
+
+/* 2.2. Dropdown "Điện thoại" */
+.phone-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-btn {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 1;
+  border: 1px solid #eee;
+}
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+}
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+.phone-dropdown:hover .dropdown-content {
+  display: block;
+}
+.phone-dropdown:hover .dropdown-btn {
+  background-color: #e9ecef;
+}
+
+/* 2.3. Thanh Tìm kiếm */
+.search-bar-container {
+  position: relative;
+  flex-grow: 1; /* Chiếm nhiều không gian nhất */
+  max-width: 600px;
+  display: flex;
+}
+.search-input {
+  width: 100%;
+  padding: 10px 15px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px 0 0 8px; /* Bo góc trái */
+  border-right: none;
+  outline: none;
+  box-sizing: border-box;
+}
+.search-input:focus {
+  border-color: #007bff;
+}
+.search-btn {
+  padding: 0 15px;
+  border: 1px solid #007bff;
+  background-color: #007bff;
+  color: white;
+  border-radius: 0 8px 8px 0; /* Bo góc phải */
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Gợi ý tìm kiếm */
+.search-suggestions {
+  position: absolute;
+  top: 100%; /* Ngay dưới thanh search */
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1001;
+}
+.suggestion-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.suggestion-item:hover {
+  background-color: #f1f1f1;
+}
+
+/* 2.4. Icons (Cart & Account) */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.icon-link {
+  position: relative;
+  font-size: 24px; /* Tăng kích thước icon emoji */
+  text-decoration: none;
+  color: #333;
+}
+/* Badge giỏ hàng (CSS Class) */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dropdown Tài khoản */
+.account-dropdown {
+  position: relative;
+}
+.account-dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  border: 1px solid #eee;
+  z-index: 1;
+}
+.account-dropdown:hover .account-dropdown-content {
+  display: block;
+}
+.account-dropdown-content a,
+.account-dropdown-content span,
+.account-dropdown-content button {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+.account-dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+.account-username {
+  font-weight: bold;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+.logout-btn-header {
+  background: none;
+  border: none;
+  color: #dc3545;
+  font-weight: 500;
+  cursor: pointer;
+}
+.logout-btn-header:hover {
+  background-color: #f1f1f1;
+}
+
+/* --- 3. Nav Bar (Menu) --- */
+.nav-bar {
+  background-color: #343a40; /* Màu nền tối */
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 10px 20px;
+}
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+.nav-link:hover {
+  background-color: #495057;
+}
+
+/* --- Responsive (Đơn giản) --- */
+@media (max-width: 992px) {
+  .phone-dropdown {
+    display: none; /* Ẩn bớt dropdown cho gọn */
+  }
+}
+@media (max-width: 768px) {
+  .top-bar {
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    padding: 10px;
+  }
+  .search-bar-container {
+    order: 3; /* Đẩy xuống hàng 2 */
+    flex-basis: 100%; /* Chiếm 100% chiều rộng */
+    max-width: 100%;
+  }
+  .nav-bar {
+    justify-content: space-around;
+    gap: 10px;
+    padding: 8px;
+    overflow-x: auto; /* Cho phép cuộn ngang nếu không đủ */
+  }
+  .nav-link {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+/* ================================== */
+/* CSS CHO HEADER ADMIN (THÊM VÀO App.css) */
+/* ================================== */
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background-color: #2c3e50; /* Màu tối */
+  color: white;
+  height: 60px;
+  position: sticky; /* Vẫn dính */
+  top: 0;
+  z-index: 1000;
+}
+
+.admin-header-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.admin-nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.admin-nav-link {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background-color 0.2s;
+}
+
+.admin-nav-link:hover {
+  background-color: #34495e;
+}
+
+.admin-header-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-logout-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.admin-logout-btn:hover {
+  background: #c0392b;
+}
+
+/* Ẩn Header của User (PhucShop) khi Admin đăng nhập */
+/* (Mặc dù logic React đã xử lý, nhưng đây là 1 cách an toàn) */
+/* body.admin-logged-in .sticky-header-container {
+  display: none;
+}
+*/
+/* ================================== */
+/* CSS CHO HEADER DROPDOWN (Thêm vào App.css) */
+/* ================================== */
+
+/* Style chung cho icon giỏ hàng */
+.header-icon-link {
+  position: relative;
+  font-size: 24px;
+  text-decoration: none;
+  color: #333;
+  padding: 5px;
+}
+
+.header-cart-badge {
+  position: absolute;
+  top: -5px;  /* Điều chỉnh vị trí */
+  right: -10px; /* Điều chỉnh vị trí */
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dropdown Profile */
+.profile-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-icon {
+  font-size: 24px;
+  padding: 5px;
+  display: block;
+}
+
+.profile-dropdown-content {
+  display: none; /* Ẩn mặc định */
+  position: absolute;
+  top: 100%; /* Ngay dưới icon */
+  right: 0;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  border: 1px solid #eee;
+  z-index: 1001;
+  overflow: hidden; /* Để bo góc cho các link bên trong */
+}
+
+/* Hiển thị menu khi hover vào .profile-dropdown */
+.profile-dropdown:hover .profile-dropdown-content {
+  display: block;
+}
+
+.profile-dropdown-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #555;
+}
+.profile-dropdown-header strong {
+  display: block;
+  color: #000;
+  font-size: 16px;
+  margin-top: 2px;
+}
+.admin-tag {
+  color: green;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+/* Style cho các link và nút trong dropdown */
+.profile-dropdown-content a,
+.profile-dropdown-content button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  text-align: left;
+  box-sizing: border-box; /* Quan trọng */
+}
+
+.profile-dropdown-content a:hover {
+  background-color: #f8f9fa;
+}
+
+.profile-logout-btn {
+  background: none;
+  border: none;
+  color: #dc3545; /* Màu đỏ */
+  font-weight: 500;
+  cursor: pointer;
+  border-top: 1px solid #f0f0f0;
+}
+.profile-logout-btn:hover {
+  background-color: #f8f9fa;
+}
+/* ================================== */
+/* CSS CHO FOOTER (Thêm vào App.css) */
+/* ================================== */
+
+.footer-container {
+  background-color: #343a40; /* Màu nền tối giống Nav-bar */
+  color: #adb5bd; /* Màu chữ xám nhạt */
+  padding-top: 40px;
+  margin-top: 40px; /* Khoảng cách với nội dung trang */
+  border-top: 4px solid #007bff; /* Điểm nhấn màu xanh */
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép xuống dòng trên mobile */
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 30px; /* Khoảng cách giữa các cột */
+}
+
+.footer-column {
+  flex: 1; /* Các cột tự chia không gian */
+  min-width: 220px; /* Chiều rộng tối thiểu trước khi xuống dòng */
+}
+
+.footer-column h4 {
+  color: #ffffff; /* Màu tiêu đề */
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.footer-column p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  display: block;
+  color: #adb5bd;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+.footer-column a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Social icons (giả lập) */
+.footer-social-icons a {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  background: #495057;
+  color: white;
+  margin-right: 10px;
+  font-weight: bold;
+}
+.footer-social-icons a:hover {
+  background: #007bff;
+  text-decoration: none;
+}
+
+/* Hàng dưới cùng (Copyright) */
+.footer-bottom {
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 20px;
+  border-top: 1px solid #495057; /* Đường kẻ mờ */
+}
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.85rem;
+}

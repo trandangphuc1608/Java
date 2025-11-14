@@ -1,0 +1,158 @@
+/* src/pages/CheckoutPage.css */
+
+.checkout-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 16px;
+  font-family: Inter, system-ui, sans-serif; /* Giữ font bạn chọn */
+}
+
+.checkout-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap-reverse; /* Tóm tắt bên phải, form bên trái */
+}
+
+/* Cột trái (Form) */
+.checkout-form {
+  flex: 2; /* Rộng hơn */
+  min-width: 400px;
+}
+
+/* Cột phải (Tóm tắt) */
+.checkout-summary {
+  flex: 1;
+  min-width: 300px;
+  position: sticky;
+  top: 80px; /* Dính dưới header */
+  height: fit-content;
+}
+
+.checkout-card {
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.checkout-card-title {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+/* CSS cho Form */
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* CSS cho Tóm tắt */
+.summary-item-list {
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 5px; /* Thêm khoảng trống cho thanh cuộn */
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f3f4f6;
+  font-size: 14px;
+}
+.summary-item-name {
+  font-weight: 500;
+  padding-right: 10px;
+}
+.summary-item-price {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.summary-calc-list {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 12px;
+}
+.summary-calc-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #666;
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.summary-total div:last-child {
+  font-size: 1.3rem;
+  color: #e53935;
+}
+
+.checkout-error {
+  margin-bottom: 12px;
+  color: #ef4444;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.btn-confirm-payment {
+  padding: 12px 18px;
+  width: 100%;
+  background: #10b981; /* Giữ màu xanh lá của bạn */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-confirm-payment:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+.btn-back-to-cart {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: #0f6ef0;
+}
+
+/* CSS cho PTTT */
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.payment-option input {
+  margin-top: -2px;
+}

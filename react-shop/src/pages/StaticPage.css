@@ -1,0 +1,109 @@
+/* src/pages/StaticPage.css */
+
+.static-page-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.static-page-container h2 {
+  font-size: 2rem;
+  margin-top: 0;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.static-page-container h3 {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.static-page-container ul {
+  padding-left: 20px;
+}
+
+.static-page-container li {
+  margin-bottom: 10px;
+}
+
+/* Styles cho trang Liên hệ */
+.contact-info .contact-item {
+  margin-bottom: 15px;
+}
+.contact-info p {
+  margin: 5px 0 0 0;
+}
+
+.contact-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+/* (Tái sử dụng style từ ProfilePage) */
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.btn-submit-contact {
+  background: #007bff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+.btn-submit-contact:hover {
+  background: #0056b3;
+}
+/* (Thêm vào cuối file StaticPage.css hoặc App.css) */
+
+.faq-item {
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 15px;
+}
+.faq-item strong {
+  font-size: 1.1rem;
+  color: #333;
+}
+.faq-item p {
+  margin: 5px 0 0 0;
+  padding-left: 10px;
+}
+/* Style cho link bên trong câu trả lời FAQ */
+.faq-item a {
+  color: #007bff;
+  font-weight: 500;
+  text-decoration: none;
+}
+.faq-item a:hover {
+  text-decoration: underline;
+}
